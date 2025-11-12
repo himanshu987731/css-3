@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard with Theme Switch</title>
+  <style>
+    /* ===== Base Styles ===== */
+    :root {
+      --bg-color: #f9fafb;
+      --text-color: #1f2937;
+      --header-bg: #ffffff;
+      --sidebar-bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --accent-color: #2563eb;
+    }
+
+    body.dark-mode {
+      --bg-color: #1f2937;
+      --text-color: #f3f4f6;
+      --header-bg: #374151;
+      --sidebar-bg: #111827;
+      --card-bg: #4b5563;
+      --accent-color: #3b82f6;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: grid;
+      grid-template-rows: 60px 1fr 40px;
+      grid-template-columns: 220px 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* ===== Header ===== */
+    header {
+      grid-area: header;
+      background-color: var(--header-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 20px;
+      color: var(--accent-color);
+      margin: 0;
+    }
+
+    .theme-switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background-color: #ccc;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .switch::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 2px;
+      left: 2px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    body.dark-mode .switch {
+      background-color: #3b82f6;
+    }
+
+    body.dark-mode .switch::before {
+      transform: translateX(26px);
+    }
+
+    /* ===== Sidebar ===== */
+    aside {
+      grid-area: sidebar;
+      background-color: var(--sidebar-bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: background-color 0.3s;
+    }
+
+    aside a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      padding: 10px;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    aside a:hover {
+      background-color: var(--accent-color);
+      color: #fff;
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      grid-area: main;
+      padding: 20px;
+      background-color: var(--bg-color);
+      transition: background-color 0.3s;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s;
+    }
+
+    .card h2 {
+      margin-top: 0;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      grid-area: footer;
+      background-color: var(--header-bg);
+      text-align: center;
+      line-height: 40px;
+      font-size: 14px;
+      color: var(--text-color);
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px auto 1fr 40px;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main"
+          "footer";
+      }
+      aside {
+        flex-direction: row;
+        justify-content: space-around;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>Admin Dashboard</h1>
+    <div class="theme-switch">
+      <span>🌞 / 🌙</span>
+      <div class="switch" id="themeToggle"></div>
+    </div>
+  </header>
+
+  <!-- ===== Sidebar ===== -->
+  <aside>
+    <a href="#">🏠 Home</a>
+    <a href="#">👥 Users</a>
+    <a href="#">⚙️ Settings</a>
+  </aside>
+
+  <!-- ===== Main Content ===== -->
+  <main>
+    <div class="card">
+      <h2>Welcome to the Admin Dashboard</h2>
+      <p>This is your main content area. You can add reports, analytics, or other information here.</p>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    © 2025 Admin Dashboard. All rights reserved.
+  </footer>
+
+  <!-- ===== JavaScript for Theme Toggle ===== -->
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+  </script>
+</body>
+</html>
